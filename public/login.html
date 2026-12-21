@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel Complaint Portal | Login</title><link rel="stylesheet" href="css/style.css">
+<style>.tabs{display:flex;margin-bottom:16px}.tabs button{flex:1;padding:10px;border:1px solid #ccd;background:#eef;cursor:pointer;font:inherit}
+.tabs button.active{background:#2d6cdf;color:#fff;border-color:#2d6cdf}</style></head><body>
+<a href="index.html" class="back-home">← Back to Home</a>
+<div class="card auth"><h2>Hostel Complaint Portal</h2>
+<div class="tabs"><button id="tabStudent" class="active" type="button">Student Login</button><button id="tabAdmin" type="button">Admin Login</button></div>
+<div id="msg" class="msg"></div>
+<form id="loginForm">
+<label>Email</label><input id="email" type="email" required>
+<label>Password</label><input id="password" type="password" required>
+<button class="primary" type="submit" id="loginBtn">Login as Student</button></form>
+<p id="regLink">New student? <a href="register.html">Register here</a></p></div>
+<script src="js/common.js"></script><script src="js/auth.js"></script></body></html>

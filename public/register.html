@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="card auth"><h2>Student Registration</h2><div id="msg" class="msg"></div>
+<form id="regForm">
+<input name="name" placeholder="Full name *" required>
+<input name="email" type="email" placeholder="Email *" required>
+<input name="roll_no" placeholder="Roll number *" required>
+<input name="room_no" placeholder="Room number *" required>
+<input name="hostel_block" placeholder="Hostel block">
+<input name="phone" placeholder="Phone" pattern="[0-9]{10}" title="10 digit number">
+<input name="password" type="password" placeholder="Password (min 6) *" minlength="6" required>
+<input name="confirm" type="password" placeholder="Confirm password *" required>
+<button class="primary" type="submit">Register</button></form>
+<p><a href="login.html">Back to login</a></p></div>
+<script src="js/common.js"></script><script src="js/auth.js"></script></body></html>

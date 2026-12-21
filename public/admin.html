@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-dashboard">
+
+    <aside class="admin-sidebar">
+        <h2>Hostel Portal</h2>
+        <p class="sidebar-label">ADMIN MENU</p>
+
+        <a href="#home" class="admin-menu-link active" data-page="home">⌂ Home</a>
+        <a href="#manageComplaints" class="admin-menu-link" data-page="manageComplaints">▤ Manage Complaints</a>
+        <a href="#analytics" class="admin-menu-link" data-page="analytics">▥ Analytics</a>
+        <a href="#staffManagement" class="admin-menu-link" data-page="staffManagement">♙ Staff Management</a>
+        <a href="#students" class="admin-menu-link" data-page="students">♧ Registered Students</a>
+
+        <div class="admin-sidebar-bottom">
+            <button onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+
+        <header class="admin-topbar">
+            <div>
+                <h2 id="adminPageTitle">Dashboard</h2>
+                <p>Welcome, <span id="who"></span></p>
+            </div>
+            <span class="portal-tag">Administrator Portal</span>
+        </header>
+
+        <!-- HOME -->
+        <section class="admin-page active" id="home">
+
+            <div class="admin-welcome">
+                <h1>Welcome to the Admin Dashboard!</h1>
+                <p>Manage hostel complaints, monitor progress and coordinate your staff from one place.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><b id="sTotal">0</b>Total Complaints</div>
+                <div class="stat"><b id="sSub">0</b>Submitted</div>
+                <div class="stat"><b id="sProg">0</b>In Progress</div>
+                <div class="stat"><b id="sRes">0</b>Resolved</div>
+            </div>
+
+            <div class="admin-shortcuts">
+                <div class="admin-action-card">
+                    <h3>Manage Complaints</h3>
+                    <p>Review complaints and assign staff members.</p>
+                    <button onclick="showAdminPage('manageComplaints')">Open Complaints</button>
+                </div>
+
+                <div class="admin-action-card">
+                    <h3>Analytics</h3>
+                    <p>View complaint statistics and category-wise reports.</p>
+                    <button onclick="showAdminPage('analytics')">View Analytics</button>
+                </div>
+
+                <div class="admin-action-card">
+                    <h3>Staff Management</h3>
+                    <p>Add staff members and view their details.</p>
+                    <button onclick="showAdminPage('staffManagement')">Manage Staff</button>
+                </div>
+
+                <div class="admin-action-card">
+                    <h3>Registered Students</h3>
+                    <p>View student registration and hostel details.</p>
+                    <button onclick="showAdminPage('students')">View Students</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANAGE COMPLAINTS -->
+        <section class="admin-page" id="manageComplaints">
+            <div class="card">
+                <h2>Manage Complaints</h2>
+                <div id="msg" class="msg"></div>
+
+                <div class="filters">
+                    <select id="fStatus">
+                        <option value="">All statuses</option>
+                        <option>Submitted</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                    </select>
+
+                    <select id="fCat">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Room</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Assign Staff</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="admin-page" id="analytics">
+            <div class="card">
+                <h2>Complaint Analytics</h2>
+                <p>Complaint distribution by category</p>
+                <div style="max-width:700px">
+                    <canvas id="chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAFF MANAGEMENT -->
+        <section class="admin-page" id="staffManagement">
+            <div class="card">
+                <h2>Staff Management</h2>
+
+                <form id="staffForm" class="filters">
+                    <input name="name" placeholder="Staff name" required>
+                    <input name="department" placeholder="Department">
+                    <input name="phone" placeholder="Phone">
+                    <button class="primary" type="submit">Add Staff</button>
+                </form>
+
+                <h3>Staff Members</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTERED STUDENTS -->
+        <section class="admin-page" id="students">
+            <div class="card">
+                <h2>Registered Students</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Roll Number</th>
+                                <th>Room</th>
+                                <th>Block</th>
+                                <th>Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stuRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script>
+        function showAdminPage(pageId) {
+            document.querySelectorAll('.admin-page').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.querySelectorAll('.admin-menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const page = document.getElementById(pageId);
+            if (!page) return;
+
+            page.classList.add('active');
+
+            const link = document.querySelector(
+                '.admin-menu-link[data-page="' + pageId + '"]'
+            );
+
+            if (link) link.classList.add('active');
+
+            const titles = {
+                home: 'Dashboard',
+                manageComplaints: 'Manage Complaints',
+                analytics: 'Analytics',
+                staffManagement: 'Staff Management',
+                students: 'Registered Students'
+            };
+
+            document.getElementById('adminPageTitle').textContent = titles[pageId];
+
+            history.replaceState(null, '', '#' + pageId);
+        }
+
+        document.querySelectorAll('.admin-menu-link').forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                showAdminPage(this.dataset.page);
+            });
+        });
+
+        const requestedPage = location.hash.substring(1);
+        const validPages = [
+            'home',
+            'manageComplaints',
+            'analytics',
+            'staffManagement',
+            'students'
+        ];
+
+        showAdminPage(validPages.includes(requestedPage) ? requestedPage : 'home');
+    </script>
+
+</body>
+</html>

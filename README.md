@@ -172,6 +172,10 @@ The objective of HostelHub is to replace traditional manual
 complaint management with a digital platform that promotes
 transparency, accountability and efficient complaint resolution.
 
+## Live Demo
+
+[Hostel Complaint Portal](https://hostel-portal.up.railway.app)
+
 ## Author
 
 Developed by YOUR_NAME

@@ -45,7 +45,11 @@ async function loadNotes() {
             cache: 'no-store'
         });
 
-        console.log('Notifications received:', n);
+        console.log('Notifications received:', n);const n = await api('/api/notifications', {
+    cache: 'no-store'
+});
+
+console.log('Notifications received:', n);
 
         const unread = n.filter(x => Number(x.is_read) === 0).length;
 

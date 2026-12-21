@@ -36,14 +36,52 @@ async function view(id) {
   modal.style.display = 'flex';
 }
 async function loadNotes() {
-  const n = await api('/api/notifications');
-  const unread = n.filter(x => !x.is_read).length;
-  document.getElementById('bell').textContent = `Notifications (${unread})`;
-  notes.innerHTML = n.length
-    ? n.map(x => `<div class="note">${x.is_read ? '' : '<b>NEW</b> '}${esc(x.message)} <small>(${fmt(x.created_at)})</small></div>`).join('')
-    : 'None';
-}
+    const bell = document.getElementById('bell');
+    const notes = document.getElementById('notes');
+    const notesCard = document.getElementById('notesCard');
 
+    try {
+        const n = await api('/api/notifications', {
+            cache: 'no-store'
+        });
+
+        console.log('Notifications received:', n);
+
+        const unread = n.filter(x => Number(x.is_read) === 0).length;
+
+        bell.textContent = `♢ Notifications (${unread})`;
+
+        notesCard.style.display = 'block';
+
+        if (n.length === 0) {
+            notes.innerHTML = '<p>No notifications yet.</p>';
+            return;
+        }
+
+        notes.innerHTML = n.map(x => `
+            <div class="note" style="
+                padding: 15px;
+                margin-bottom: 10px;
+                background: #f5f0ff;
+                border-left: 4px solid #7c3aed;
+                border-radius: 8px;
+                color: #333;
+            ">
+                ${Number(x.is_read) === 0 ? '<b>NEW</b><br>' : ''}
+                ${esc(x.message)}
+                <br>
+                <small>${fmt(x.created_at)}</small>
+            </div>
+        `).join('');
+
+    } catch (err) {
+        console.error('Notification error:', err);
+
+        if (notes) {
+            notes.textContent = 'Unable to load notifications.';
+        }
+    }
+}
 async function markRead() {
   await api('/api/notifications/read', { method: 'PUT' });
   loadNotes();
